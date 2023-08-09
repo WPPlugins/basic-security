@@ -4,7 +4,7 @@ Plugin Name: Basic Security
 Description: Ultra lightweight plugin to prevent Cross Site Scripting (XSS).
 Author: Jose Mortellaro
 Author URI: https://josemortellaro.com
-Version: 0.0.1
+Version: 0.0.2
 */
 /*  This program is free software; you can redistribute it and/or modify
 it under the terms of the GNU General Public License as published by
@@ -23,10 +23,12 @@ function jose_bs_xss_init(){
   if( isset( $_SERVER["PHP_SELF"] ) ){
     $_SERVER["PHP_SELF"] = htmlspecialchars( $_SERVER["PHP_SELF"] );
   }
-  if( !empty( $_GET ) ){
+  if( !defined( 'DOING_AJAX' ) && !empty( $_GET ) ){
     $remove = array( '(','.js' );
     foreach( $_GET as $k => $v ){
-      $_GET[$k] = str_replace( $remove,'',htmlspecialchars( $v ) );
+      if( is_string( $v ) ){
+        $_GET[$k] = str_replace( $remove,'',htmlspecialchars( $v ) );
+      }
     }
   }
 }
