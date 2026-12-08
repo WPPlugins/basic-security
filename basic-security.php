@@ -4,7 +4,8 @@ Plugin Name: Basic Security
 Description: Ultra lightweight plugin to prevent Cross Site Scripting (XSS).
 Author: Jose Mortellaro
 Author URI: https://josemortellaro.com
-Version: 0.0.2
+Plugin URI: https://josemortellaro.com
+Version: 0.0.3
 */
 /*  This program is free software; you can redistribute it and/or modify
 it under the terms of the GNU General Public License as published by
